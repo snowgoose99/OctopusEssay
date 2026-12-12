@@ -79,7 +79,7 @@
   }: Props = $props();
 
   let menuOpen = $state(false);
-  let displayTitle = $derived(fileName ? fileName.replace(/\.md$/i, '') : '随便写点');
+  let displayTitle = $derived(fileName ? fileName.replace(/\.md$/i, '') : '章鱼随笔');
 
   export function closeMenuIfOpen(): boolean {
     if (menuOpen) {
