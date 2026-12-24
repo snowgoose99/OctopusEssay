@@ -1,0 +1,122 @@
+/* src/styles/tokens.css */
+
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("/fonts/LXGWWenKai-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 1. 浅色模式（微暖纸感，参考 Apple Notes & Bear） */
+  --bg-canvas: #FBFBFD;             /* 主编辑区纸白色 */
+  --bg-sidebar: #F2F2F7;            /* 侧边栏苹果浅冷灰 */
+  --bg-elevated: rgba(255, 255, 255, 0.78); /* 毛玻璃顶栏与悬浮层 */
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-active: rgba(0, 122, 255, 0.12);
+
+  --text-primary: #1D1D1F;          /* 正文墨色（高对比但不刺眼） */
+  --text-secondary: #6E6E73;        /* 次要说明文字 */
+  --text-tertiary: #86868B;         /* 字数统计与占位符 */
+
+  --border-hairline: rgba(0, 0, 0, 0.06); /* 极细苹果分割线 */
+  --border-subtle: rgba(0, 0, 0, 0.10);
+
+  --accent-primary: #007AFF;        /* Apple System Blue */
+  --accent-hover: #0066D6;
+  --accent-text: #FFFFFF;
+
+  --diff-add-bg: rgba(52, 199, 89, 0.14);
+  --diff-add-text: #1B7A34;
+  --diff-del-bg: rgba(255, 59, 48, 0.12);
+  --diff-del-text: #C92A21;
+
+  /* 2. 排印与稿纸版心 */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-novel-sans: "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-novel-serif: "LXGW WenKai", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --editor-max-width: 700px;        /* 黄金阅读版心宽度 */
+  --editor-font-size: 17px;
+  --editor-font-weight: 400;
+  --editor-line-height: 1.85;
+  --paragraph-spacing: 1.1em;
+
+  /* 3. 圆角、毛玻璃与弥散阴影 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --blur-glass: blur(20px) saturate(180%);
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-capsule: 0 6px 20px rgba(0, 0, 0, 0.10);
+
+  /* 4. 苹果丝滑缓动曲线 */
+  --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 0.18s;
+  --duration-normal: 0.25s;
+}
+
+/* 深色模式（OLED 柔和深岩灰，禁用纯黑防止文字眩光） */
+[data-theme="dark"] {
+  --bg-canvas: #1C1C1E;
+  --bg-sidebar: #141416;
+  --bg-elevated: rgba(28, 28, 30, 0.78);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(10, 132, 255, 0.20);
+
+  --text-primary: #E5E5EA;
+  --text-secondary: #AEAEB2;
+  --text-tertiary: #8E8E93;
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+
+  --accent-primary: #0A84FF;
+  --accent-hover: #409CFF;
+  --accent-text: #FFFFFF;
+
+  --diff-add-bg: rgba(48, 209, 88, 0.18);
+  --diff-add-text: #63E683;
+  --diff-del-bg: rgba(255, 69, 58, 0.18);
+  --diff-del-text: #FF857D;
+
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-capsule: 0 8px 24px rgba(0, 0, 0, 0.50);
+}
+
+/* 预览区与导出层的首行缩进规范（排除标题、引用、分隔线与居中署名） */
+.novel-prose {
+  max-width: var(--editor-max-width);
+  margin: 0 auto;
+  color: var(--text-primary);
+  font-size: var(--editor-font-size);
+  font-weight: var(--editor-font-weight);
+  line-height: var(--editor-line-height);
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+
+.novel-prose.indent-enabled p {
+  text-indent: 2em;
+  margin-bottom: var(--paragraph-spacing);
+}
+
+.novel-prose.indent-enabled h1,
+.novel-prose.indent-enabled h2,
+.novel-prose.indent-enabled h3,
+.novel-prose.indent-enabled h4,
+.novel-prose.indent-enabled h5,
+.novel-prose.indent-enabled h6,
+.novel-prose.indent-enabled blockquote,
+.novel-prose.indent-enabled blockquote p,
+.novel-prose.indent-enabled hr,
+.novel-prose.indent-enabled li,
+.novel-prose.indent-enabled pre,
+.novel-prose.indent-enabled [align="center"],
+.novel-prose.indent-enabled .text-center {
+  text-indent: 0;
+}
