@@ -1,6 +1,6 @@
 [package]
 name = "novel-writer"
-version = "0.4.0"
+version = "0.4.1"
 description = "Minimalist Apple-style short story writer"
 authors = ["You"]
 edition = "2021"

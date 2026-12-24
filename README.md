@@ -1,52 +1,62 @@
 <div align="center">
-  <img src="app-icon.png" alt="章鱼随笔图标" width="128" height="128" />
+  <img src="app-icon.png" alt="章鱼随笔图标" width="120" height="120" />
   <h1>章鱼随笔（OctopusEssay）</h1>
-  <p>本地优先、苹果极简风的 Windows + Android 跨端短篇小说与随笔写作应用（<code>com.personal.novelwriter</code>）</p>
+  <p>本地优先、苹果极简风的 Windows + Android 跨端短篇小说与随笔写作工具</p>
   <p>
     <strong>Tauri 2 + Rust</strong> ·
     <strong>Svelte 5</strong> ·
     <strong>CodeMirror 6</strong> ·
-    <strong>自定义 AI 写作助手</strong> ·
-    <strong>坚果云 WebDAV 同步</strong>
+    <strong>多厂商 AI 写作助手</strong> ·
+    <strong>WebDAV 多端同步</strong>
+  </p>
+  <p>
+    <a href="https://github.com/snowgoose99/OctopusEssay/releases"><strong>下载最新发行版 (v0.4.1)</strong></a>
   </p>
 </div>
 
 ---
 
-## 核心特性
+## 简介
 
-### 1. 苹果极简风纯文本稿纸
-- **护眼双主题与居中版心**：提供微暖纸白（`#FBFBFD`）与深岩灰（`#1C1C1E`）自适应主题，正文列最大宽度 `700px` 水平居中，支持一键收起侧边栏进入沉浸式专注写作模式。
-- **纯本地 Markdown 文件夹即项目**：所有文稿以标准 `.md` 文件保存在本地文件夹（支持目录选择器随时切换工作区），不使用私有数据库锁死正文，兼容 Syncthing、Git 或网盘工具配合管理。
-- **纯净统计状态栏**：实时统计纯净正文字数与预计阅读时长，兼顾无干扰写作与字数掌控。
+**章鱼随笔（OctopusEssay）** 是一款专为中文短篇小说与随笔创作打造的跨端写作软件（`com.personal.novelwriter`）。坚持纯本地 Markdown 文件管理与克制的纸感排印界面，不锁死正文、无账号绑定，同时内置中文一键排版、可自由接入任意 API 厂商的 AI 写作助手、WebDAV 双向同步与多格式精美导出。
 
-### 2. 中文小说一键排版引擎 & 移动端快捷输入栏
-- **幂等中文排版引擎**：内置规则开关与修改前后 Diff 预览（完整接入编辑器撤销栈），支持：
-  - 状态机弯引号匹配与成对引号补全；
-  - 半角标点智能转中文全角标点、破折号 / 省略号 / 分割线隔离；
-  - 中英文及数字间自动加空格、清理汉字间多余空格、合并冗余空行与简繁转换；
-  - 代码块与 URL 保护，避免误伤技术片段与链接。
-- **Android 键盘悬浮胶囊栏**：手机端软键盘上方固定 6 键防失焦快捷输入栏（`“”`、`——`、`……`、`一键排版`、`撤销`、`重做`），长篇手机输入同样跟手。
+---
 
-### 3. 自定义 API 厂商的 AI 写作助手抽屉
-- **多厂商与多协议自由接入**：不绑定默认模型，支持添加、管理并一键切换多个自定义 API 厂商配置；内置 **DeepSeek** 快捷预置，全面兼容 **OpenAI 兼容接口**（含 DeepSeek、各类中转站及本地 Ollama/LM Studio）、**Anthropic** 与 **Gemini 原生协议**。
-- **灵活配置与模型拉取**：所有 API Key 与配置仅安全保存在本机；支持自定义 Base URL、模型 ID（支持一键拉取厂商可用模型列表或自由输入）、本地代理地址与全局 System Prompt。
-- **流式响应与双模式指令**：基于 Rust 后端 `ai-stream` 实时流式输出，支持可中断生成：
-  - **选区润色指令**：克制白描润色、精简冗余字句、增强感官细节、优化对话潜台词；
-  - **全文辅助指令**：梳理三幕大纲、卡文顺接下文、诊断节奏与漏洞、拟定 5 个篇名。
-- **一键回写正文**：生成结果可一键替换选区、光标处插入或追加至文末，支持应用前自动触发中文排版。
+## 核心功能
 
-### 4. 坚果云 WebDAV 多端双向同步
-- **开箱即用 WebDAV 同步**：内置坚果云等标准 WebDAV 服务配置、连通性测试与一键双向增量同步，自动处理本地与远端新增、删除与冲突文件保护（生成冲突副本提示，防止覆盖心血）。
+### 1. 极简纸感编辑器与纯本地工作区
+- **护眼双主题与居中版心**：微暖纸白（`#FBFBFD`）与深岩灰（`#1C1C1E`）双主题，正文列最大宽度 `700px` 水平居中，支持收起侧边栏进入沉浸式写作。
+- **文件夹即项目**：所有文稿以标准 `.md` 文件保存在本地目录，随时切换工作区，天然兼容 Git、Syncthing 与各类网盘。
+- **防丢与回溯**：编辑防抖原子落盘（写 `.tmp` 后 `rename`）、`.writer/snapshots/` 历史版本快照回退、废纸篓回收站恢复，以及 Spotlight 风格无索引即时全文检索。
 
-### 5. 防丢保护、废纸篓与即时全文检索
-- **防抖原子写入 + 历史快照**：每次编辑自动防抖后通过写 `.tmp` 再 `rename` 原子落盘；内置 `.writer/snapshots/` 历史版本快照查看与安全回退。
-- **废纸篓回收站**：删除文稿先进入工作区废纸篓，支持查看字数与摘要预览、一键恢复、单条彻底删除或清空废纸篓。
-- **无索引即时全文检索**：Spotlight 风格全局搜索弹窗，直接内存遍历项目文件夹内所有 `.md` 文件并跳转定位对应行，避免跨端同步产生索引冲突。
+### 2. 中文小说一键排版引擎 & 手机快捷栏
+- **幂等中文排版引擎**：提供规则开关、修改前后 Diff 预览与完整撤销栈支持，涵盖弯引号状态机配对、全角标点修正、破折号 / 省略号规范、中英文及数字自动加空格、多余空格与空行清理、简繁转换，并自动保护代码块与 URL。
+- **Android 键盘悬浮胶囊栏**：软键盘上方固定 6 键防失焦快捷栏（`“”`、`——`、`……`、`一键排版`、`撤销`、`重做`），移动端长文输入同样顺手。
 
-### 6. 多格式导出与社交平台分发
-- **一键复制发布格式**：自动在每段段首添加两个全角空格并写入剪贴板，不修改本地 `.md` 源文件，方便直接粘贴至社交平台。
-- **多格式与双预设导出**：支持导出 `PDF`、`PNG 分页图 / 长图`、`HTML`、`TXT` 与 `Markdown`；PDF 与图片导出提供 **手机竖屏阅读（9:16）** 与 **A4 打印版** 预设，支持白纸 / 暖纸 / 暗夜三种纸张主题及无衬线 / 衬线字体、字号、行距与页边距调节（支持避头标点断行处理）。
+### 3. 自定义 API 厂商的 AI 写作助手
+- **完全自由的多厂商配置**：不绑定默认模型，支持添加、保存并在创作时一键切换多个自定义 API 厂商配置。
+- **开箱预置与三协议兼容**：内置 **DeepSeek** 一键预置，全面支持 **OpenAI 兼容接口**（含 DeepSeek、各类中转站及本地 Ollama / LM Studio）、**Anthropic** 与 **Gemini 原生协议**。
+- **本地安全存储与模型拉取**：所有 API Key 与配置仅存本机，支持自定义 Base URL、模型 ID（支持一键拉取厂商模型列表或手动输入）、本地代理与全局 System Prompt。
+- **流式润色与一键回写**：基于 Rust 后端 `ai-stream` 实时流式输出且可随时中断，内置选区润色（白描润色、精简字句、增强细节、优化对话）与全文辅助（三幕大纲、顺接下文、诊断节奏、拟定篇名）快捷指令；结果支持替换选区、光标插入、追加文末，并可在应用前自动执行中文排版。
+
+### 4. WebDAV 多端双向同步
+- 支持坚果云等标准 WebDAV 服务，提供连通性测试与一键双向增量同步，自动检测冲突并保留冲突副本，防止跨端覆盖文稿。
+
+### 5. 多格式导出与发布复制
+- **一键复制发布格式**：仅在剪贴板中自动为每段段首添加两个全角空格，不污染本地 `.md` 源文件。
+- **多格式智能排版导出**：支持导出 `PDF`、`PNG 分页图 / 长图`、`HTML`、`TXT` 与 `Markdown`；提供 **手机竖屏（9:16）** 与 **A4 打印版** 双预设，支持白纸 / 暖纸 / 暗夜纸张、字体字号行距页边距微调与避头标点断行处理。
+
+---
+
+## 下载与安装
+
+前往 **[GitHub Releases](https://github.com/snowgoose99/OctopusEssay/releases)** 下载 `v0.4.1` 对应平台的安装包：
+
+| 安装包 | 适用平台 | 说明 |
+| --- | --- | --- |
+| `OctopusEssay-v0.4.1-windows-setup.exe` | Windows 64 位 | 标准桌面安装程序 |
+| `OctopusEssay-v0.4.1-windows-portable.exe` | Windows 64 位 | 绿色便携版，免安装直接运行 |
+| `OctopusEssay-v0.4.1-android.apk` | Android 64 位（`aarch64`） | 安卓手机正式版安装包 |
 
 ---
 
@@ -54,85 +64,66 @@
 
 ```text
 src/
-├── App.svelte                                # 主应用壳层、工作区管理、自动保存与状态栏统计
+├── App.svelte                                # 主应用壳层、工作区管理、自动保存与字数统计
 ├── main.ts                                   # 前端挂载入口
-├── styles/
-│   └── tokens.css                            # 苹果风浅/深色 Design Tokens 与稿纸排印规则
+├── styles/tokens.css                         # 浅/深色 Design Tokens 与稿纸排印样式
 ├── components/
 │   ├── TopBar.svelte                         # 毛玻璃顶栏与功能入口
-│   ├── NovelEditor.svelte                    # CodeMirror 6 无边框稿纸编辑器与引号定位
-│   ├── MobileAccessoryBar.svelte             # Android 键盘上方 6 键悬浮胶囊快捷栏
-│   ├── FormatModal.svelte                    # 中文一键排版规则开关与 Diff 预览弹窗
-│   ├── AiDrawer.svelte                       # 多厂商自定义 AI 流式写作助手抽屉与配置面板
-│   ├── SyncModal.svelte                      # 坚果云 WebDAV 多端同步配置与状态弹窗
+│   ├── NovelEditor.svelte                    # CodeMirror 6 无边框稿纸编辑器
+│   ├── MobileAccessoryBar.svelte             # Android 键盘上方 6 键悬浮胶囊栏
+│   ├── AiDrawer.svelte                       # 多厂商自定义 AI 写作助手抽屉与配置面板
+│   ├── FormatModal.svelte                    # 中文一键排版规则与 Diff 预览弹窗
+│   ├── SyncModal.svelte                      # WebDAV 多端同步配置与状态弹窗
 │   ├── SearchModal.svelte                    # Spotlight 风格即时全文检索弹窗
 │   ├── SnapshotModal.svelte                  # 历史版本快照查看与回退弹窗
 │   ├── TrashModal.svelte                     # 废纸篓恢复与清理弹窗
-│   ├── ExportModal.svelte                    # PDF / PNG / HTML / TXT / MD 导出设置面板
+│   ├── ExportModal.svelte                    # PDF / PNG / HTML / TXT / MD 导出面板
 │   └── FolderPickerModal.svelte              # 跨端本地项目文件夹选择器
 └── lib/
-    ├── formatter/
-    │   ├── formatNovelText.ts                # 幂等中文小说一键排版核心引擎
-    │   └── formatNovelText.test.ts           # 排版引擎单元测试
-    ├── search/
-    │   └── fullTextSearch.ts                 # 无索引内存即时全文检索
-    └── export/
-        ├── novelExporter.ts                  # 智能语义分页 PDF / PNG / HTML / TXT / MD 导出器
-        └── novelExporter.test.ts             # 导出分页与避头标点单元测试
+    ├── formatter/                            # 幂等中文小说排版引擎与单元测试
+    ├── search/                               # 无索引内存即时全文检索
+    └── export/                               # 智能语义分页导出器与单元测试
 
 src-tauri/src/
-├── lib.rs                                    # Tauri 2 插件初始化与前后端命令注册
+├── lib.rs                                    # Tauri 2 插件初始化与命令注册
 ├── main.rs                                   # Windows 桌面端入口
 ├── fs_commands.rs                            # 原子写入、快照、废纸篓与 Android 存储权限桥接
-├── ai_assistant.rs                           # 多厂商多协议 AI 流式生成、模型拉取、连接测试与取消控制
-└── webdav_sync.rs                            # WebDAV 双向增量同步与冲突处理
+├── ai_assistant.rs                           # 多厂商多协议 AI 流式生成、模型拉取与连接测试
+└── webdav_sync.rs                            # WebDAV 双向增量同步与冲突保护
 ```
 
 ---
 
-## 下载与安装说明
+## 本地开发与构建
 
-前往 Gitee 仓库 **[发行版（Releases）](https://gitee.com/yu438348218/OctopusEssay/releases)** 页面下载对应平台的安装包：
-
-| 安装包 | 适用平台 | 说明 |
-| --- | --- | --- |
-| `章鱼随笔-v0.4.0-windows-setup.exe` | Windows 64 位 | 标准桌面安装程序 |
-| `章鱼随笔-v0.4.0-windows-portable.exe` | Windows 64 位 | 绿色便携版，免安装直接运行 |
-| `章鱼随笔-v0.4.0-android.apk` | Android 64 位（`aarch64`） | 安卓手机正式版安装包 |
-
----
-
-## 本地开发、测试与打包指南
-
-### 1. 环境准备
+### 环境要求
 - Node.js（支持 Vite 5 / Svelte 5）
-- Rust 工具链与 Tauri 2 CLI（`@tauri-apps/cli`）
-- 如需构建 Android APK，还需配置 Android SDK / NDK 及 Rust `aarch64-linux-android` 编译目标
+- Rust 工具链与 Tauri 2 CLI
+- 构建 Android APK 需配置 JDK、Android SDK / NDK 及 Rust `aarch64-linux-android` 目标
 
-### 2. 安装依赖与运行单元测试
+### 常用命令
 ```powershell
+# 安装依赖并运行单元测试
 npm install
 npx vitest run
-```
 
-### 3. 本地开发与跨端打包
-```powershell
 # Windows 桌面端开发与打包
 npm run tauri dev
 npm run tauri build
 
-# Android 端初始化与打包（首次需先执行 init 并合并 AndroidManifest.reference.xml 权限）
-npx tauri android init
+# Android 端开发与打包
 npx tauri android dev
 npx tauri android build --apk --target aarch64
 ```
 
-> **字体与详细设计说明**：如需在导出 PDF/PNG 时获得完全一致的楷体阅读体验，可将开源字体 `LXGWWenKai-Regular.ttf` 放入 `public/fonts/` 并配置 `@font-face`。产品设计规范与排版边界详见 [SPEC.md](SPEC.md)。
-
 ---
 
-## 版本更新记录
+## 更新日志
 
-- **v0.4.0**
-  - **章鱼随笔（OctopusEssay）** 正式发布，提供 Windows 安装版 / 便携版与 Android APK 跨端安装包。
-  - 完整覆盖中文一键排版引擎、CodeMirror 6 无边框稿纸编辑、自定义 API 厂商 AI 流式写作助手（预置 DeepSeek 并兼容 OpenAI / Anthropic / Gemini 协议）、坚果云 WebDAV 双向同步、废纸篓回收站、历史快照及 PDF/PNG/HTML/TXT/MD 多格式导出。
+### v0.4.1
+- **AI 写作助手全面升级**：取消默认 Gemini 模型，新增自定义 API 厂商管理与创作页一键切换功能。
+- **多协议与预置支持**：内置 DeepSeek 快捷预置，全面支持 OpenAI 兼容、Anthropic 与 Gemini 原生协议，支持一键拉取厂商可用模型列表与本地模型免 Key 接入。
+- **流式解析优化**：重构 Rust 后端 SSE 字节行缓冲解析，避免多字节中文流式分块乱码。
+
+### v0.4.0
+- 正式发布 **章鱼随笔（OctopusEssay）** Windows 安装版 / 便携版与 Android APK 跨端版本，提供完整中文一键排版、稿纸编辑、WebDAV 同步、历史快照、废纸篓与多格式导出体验。
